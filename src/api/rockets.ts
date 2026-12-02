@@ -1,6 +1,10 @@
 import type { Rocket, RocketListResponse } from '../types/rocket';
 
-const BASE_URL = 'https://lldev.thespacedevs.com/2.2.0/config/launcher/';
+const BASE_URL = import.meta.env.VITE_ROCKET_API_BASE_URL;
+
+if (!BASE_URL) {
+  throw new Error('VITE_ROCKET_API_BASE_URL is not defined in environment variables');
+}
 
 export async function fetchRockets(): Promise<Rocket[]> {
   const response = await fetch(
