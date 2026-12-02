@@ -1,0 +1,17 @@
+:root {
+  --neo-font-sans: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+  --neo-bg: #f4f3ef;
+  --neo-surface: #ffffff;
+  --neo-primary: #ffde59;
+  --neo-text: #000000;
+  --neo-border: 3px solid #000000;
+  --neo-shadow: 6px 6px 0 #000000;
+  --neo-shadow-sm: 4px 4px 0 #000000;
+}
+
+body {
+  font-family: var(--neo-font-sans);
+  background-color: var(--neo-bg);
+  color: var(--neo-text);
+  margin: 0;
+}
