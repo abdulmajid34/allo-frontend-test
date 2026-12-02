@@ -3,7 +3,7 @@ export interface RocketManufacturer {
 }
 
 export interface Rocket {
-  id: number;
+  id: number | string;
   full_name: string;
   description: string;
   image_url: string | null;

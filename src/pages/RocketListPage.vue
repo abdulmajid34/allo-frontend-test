@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { onMounted } from 'vue';
+import { onMounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
 import NeoButton from '../components/base/NeoButton.vue';
+import AddRocketForm from '../components/features/AddRocketForm.vue';
 import RocketCard from '../components/features/RocketCard.vue';
 import { useRocketStore } from '../stores/useRocketStore';
 
 const rocketStore = useRocketStore();
+const showAddForm = ref(false);
 
 onMounted(() => {
   rocketStore.fetchRockets();
@@ -16,7 +18,12 @@ onMounted(() => {
   <main class="rocket-list-page">
     <header class="rocket-list-page__header">
       <h1 class="rocket-list-page__title">SpaceX Rockets</h1>
+      <NeoButton @click="showAddForm = !showAddForm">
+        {{ showAddForm ? 'Tutup Form' : '+ Tambah Roket' }}
+      </NeoButton>
     </header>
+
+    <AddRocketForm v-if="showAddForm" @close="showAddForm = false" />
 
     <section v-if="rocketStore.isLoading" class="rocket-list-page__state">
       <p class="rocket-list-page__loading">Memuat data roket...</p>
@@ -64,6 +71,11 @@ onMounted(() => {
 
 .rocket-list-page__header {
   margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .rocket-list-page__title {
