@@ -124,9 +124,14 @@ onMounted(() => {
   background-color: #fffbe6;
 }
 
+.rocket-list-page__input:focus-visible {
+  outline: 3px solid #000000;
+  outline-offset: 2px;
+}
+
 .rocket-list-page__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1.5rem;
 }
 

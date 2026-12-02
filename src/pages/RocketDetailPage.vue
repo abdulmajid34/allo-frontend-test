@@ -195,4 +195,18 @@ onMounted(() => {
   font-size: 1.125rem;
   font-weight: 800;
 }
+
+@media (max-width: 640px) {
+  .rocket-detail-page {
+    padding: 1.25rem 1rem;
+  }
+
+  .rocket-detail-page__media {
+    height: 220px;
+  }
+
+  .rocket-detail-page__specs {
+    grid-template-columns: 1fr;
+  }
+}
 </style>

@@ -40,6 +40,11 @@ withDefaults(defineProps<Props>(), {
   box-shadow: 0 0 0 #000000;
 }
 
+.neo-button:focus-visible {
+  outline: 3px solid #000000;
+  outline-offset: 3px;
+}
+
 .neo-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
