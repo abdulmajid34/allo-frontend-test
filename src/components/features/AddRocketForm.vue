@@ -126,13 +126,22 @@ function handleSubmit(): void {
   font-family: var(--neo-font-sans);
   font-size: 1rem;
   font-weight: 600;
-  background-color: var(--neo-bg);
+  color: #000000;
+  background-color: #ffffff;
+  caret-color: #000000;
   border: var(--neo-border);
   box-shadow: var(--neo-shadow-sm);
   outline: none;
 }
 
-.add-rocket-form__input:focus {
+.add-rocket-form__input::placeholder {
+  color: #525252;
+  opacity: 1;
+}
+
+.add-rocket-form__input:focus,
+.add-rocket-form__input:active {
+  color: #000000;
   background-color: #fffbe6;
 }
 

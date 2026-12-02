@@ -27,10 +27,13 @@
   --skeleton-bg: #3a3a3a;
 }
 
-body {
+html,
+body,
+#app,
+.v-application {
   font-family: var(--neo-font-sans);
-  background-color: var(--bg-color);
-  color: var(--text-color);
+  background-color: var(--bg-color) !important;
+  color: var(--text-color) !important;
   margin: 0;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }

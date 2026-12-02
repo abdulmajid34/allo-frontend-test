@@ -21,7 +21,7 @@ withDefaults(defineProps<Props>(), {
   font-family: var(--neo-font-sans);
   font-weight: 700;
   font-size: 1rem;
-  color: var(--neo-text);
+  color: #000000;
   background-color: var(--neo-primary);
   border: var(--neo-border);
   box-shadow: var(--neo-shadow-sm);
