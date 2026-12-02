@@ -36,6 +36,8 @@ defineProps<{
   flex-direction: column;
   gap: 1rem;
   height: 100%;
+  background-color: var(--card-bg);
+  color: var(--text-color);
 }
 
 .rocket-card__media {

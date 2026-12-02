@@ -93,6 +93,7 @@ onMounted(() => {
   max-width: 900px;
   margin: 0 auto;
   padding: 2rem 1.5rem;
+  color: var(--text-color);
 }
 
 .rocket-detail-page__nav {
@@ -120,6 +121,8 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  background-color: var(--card-bg);
+  color: var(--text-color);
 }
 
 .rocket-detail-page__media {

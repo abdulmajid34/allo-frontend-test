@@ -4,9 +4,12 @@ import { RouterLink } from 'vue-router';
 import NeoButton from '../components/base/NeoButton.vue';
 import AddRocketForm from '../components/features/AddRocketForm.vue';
 import RocketCard from '../components/features/RocketCard.vue';
+import RocketCardSkeleton from '../components/features/RocketCardSkeleton.vue';
 import { useRocketStore } from '../stores/useRocketStore';
+import { useThemeStore } from '../stores/useThemeStore';
 
 const rocketStore = useRocketStore();
+const themeStore = useThemeStore();
 const showAddForm = ref(false);
 
 onMounted(() => {
@@ -18,15 +21,20 @@ onMounted(() => {
   <main class="rocket-list-page">
     <header class="rocket-list-page__header">
       <h1 class="rocket-list-page__title">SpaceX Rockets</h1>
-      <NeoButton @click="showAddForm = !showAddForm">
-        {{ showAddForm ? 'Tutup Form' : '+ Tambah Roket' }}
-      </NeoButton>
+      <div class="rocket-list-page__actions">
+        <NeoButton @click="themeStore.toggleTheme()">
+          {{ themeStore.theme === 'light' ? '🌙 Dark Mode' : '☀️ Light Mode' }}
+        </NeoButton>
+        <NeoButton @click="showAddForm = !showAddForm">
+          {{ showAddForm ? 'Tutup Form' : '+ Tambah Roket' }}
+        </NeoButton>
+      </div>
     </header>
 
     <AddRocketForm v-if="showAddForm" @close="showAddForm = false" />
 
-    <section v-if="rocketStore.isLoading" class="rocket-list-page__state">
-      <p class="rocket-list-page__loading">Memuat data roket...</p>
+    <section v-if="rocketStore.isLoading" class="rocket-list-page__grid">
+      <RocketCardSkeleton v-for="n in 6" :key="n" />
     </section>
 
     <section v-else-if="rocketStore.error" class="rocket-list-page__state">
@@ -78,6 +86,12 @@ onMounted(() => {
   flex-wrap: wrap;
 }
 
+.rocket-list-page__actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
 .rocket-list-page__title {
   margin: 0;
   font-size: 2.25rem;
@@ -114,18 +128,24 @@ onMounted(() => {
   font-family: var(--neo-font-sans);
   font-size: 1rem;
   font-weight: 600;
-  background-color: var(--neo-surface);
+  color: var(--text-color);
+  background-color: var(--card-bg);
   border: var(--neo-border);
   box-shadow: var(--neo-shadow-sm);
   outline: none;
 }
 
+.rocket-list-page__input::placeholder {
+  color: var(--placeholder-color);
+  opacity: 1;
+}
+
 .rocket-list-page__input:focus {
-  background-color: #fffbe6;
+  background-color: var(--card-bg);
 }
 
 .rocket-list-page__input:focus-visible {
-  outline: 3px solid #000000;
+  outline: 3px solid var(--border-color);
   outline-offset: 2px;
 }
 
